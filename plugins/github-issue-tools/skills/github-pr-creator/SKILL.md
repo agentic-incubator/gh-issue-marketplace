@@ -1,6 +1,6 @@
 ---
 name: github-pr-creator
-version: 1.0.0
+version: 1.0.1
 description: Create GitHub Pull Requests from feature branches with issue references and template adherence
 author: Chris Phillipson
 tags: [github, automation, pull-request, workflow, issue-management]
@@ -205,12 +205,17 @@ echo "✓ Detected PR type: $pr_type"
 
 ### Step 6: Auto-Fill PR Template (Hybrid Approach)
 
-Read the PR template and auto-fill deterministic fields:
+Read the PR template and auto-fill deterministic fields. If the project has its own template, keep that template's
+headings and fill them in the same way. The code below matches the bundled template.
 
 ```bash
-# Read the template
-template_path="skills/github-pr-creator/templates/pull_request_template.md"
-template_content=$(cat "$template_path")
+# Use the project's template if there is one, or else the bundled one
+if [[ -f ".github/pull_request_template.md" ]]; then
+    template_path=".github/pull_request_template.md"
+else
+    template_path="${CLAUDE_SKILL_DIR}/templates/pull_request_template.md"
+fi
+cat "$template_path"
 
 # Start building PR body
 pr_body=""
@@ -950,17 +955,7 @@ fi
 
 ### Template Customization
 
-Allow users to override template location:
-
-```bash
-# Check for project-specific template
-if [[ -f ".github/pull_request_template.md" ]]; then
-    template_path=".github/pull_request_template.md"
-else
-    # Use skill's bundled template
-    template_path="skills/github-pr-creator/templates/pull_request_template.md"
-fi
-```
+A project can use its own template by adding `.github/pull_request_template.md`. Step 6 picks it up.
 
 ## Integration with Other Skills
 

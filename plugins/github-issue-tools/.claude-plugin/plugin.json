@@ -1,6 +1,6 @@
 {
   "name": "github-issue-tools",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Automate GitHub issue creation and implementation with intelligent workflows",
   "author": {
     "name": "Chris Phillipson",
