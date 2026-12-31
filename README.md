@@ -305,7 +305,8 @@ gh-issue-marketplace/
 │   └── marketplace.json                     # Marketplace configuration
 ├── plugins/
 │   └── github-issue-tools/                  # Plugin directory
-│       ├── plugin.json                      # Plugin manifest
+│       ├── .claude-plugin/
+│       │   └── plugin.json                  # Plugin manifest
 │       └── skills/                          # Skills directory
 │           ├── github-issue-creator/
 │           │   ├── SKILL.md                 # Issue creator skill
@@ -432,13 +433,13 @@ To update the marketplace to get the latest plugins and skills:
 
 ```bash
 # Update marketplace from command line
-claude plugin marketplace update agentic-incubator/gh-issue-marketplace
+claude plugin marketplace update gh-issue-marketplace
 ```
 
 Or from within a Claude Code session:
 
 ```text
-/plugin marketplace update agentic-incubator/gh-issue-marketplace
+/plugin marketplace update gh-issue-marketplace
 ```
 
 ### Plugin Installation Fails
@@ -449,7 +450,7 @@ claude plugin uninstall github-issue-tools
 claude plugin install github-issue-tools
 
 # Check for errors
-claude plugin validate github-issue-tools
+claude plugin details github-issue-tools
 ```
 
 ### GitHub CLI Not Authenticated

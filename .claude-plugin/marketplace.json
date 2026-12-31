@@ -14,7 +14,7 @@
       "name": "github-issue-tools",
       "source": "./plugins/github-issue-tools",
       "description": "Automate GitHub issue creation and implementation with intelligent workflows",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": {
         "name": "Chris Phillipson",
         "email": "pacphi@users.noreply.github.com"
